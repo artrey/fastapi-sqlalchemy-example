@@ -1,0 +1,100 @@
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 120
+exclude = [
+  ".eggs",
+  ".git",
+  ".git-rewrite",
+  ".ipynb_checkpoints",
+  ".mypy_cache",
+  ".pyenv",
+  ".pytest_cache",
+  ".pytype",
+  ".ruff_cache",
+  ".tox",
+  ".venv",
+  ".vscode",
+  "__pypackages__",
+  "_build",
+  "buck-out",
+  "build",
+  "dist",
+  "site-packages",
+  "venv",
+  "static",
+  "media",
+  "migrations",
+]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "W"]
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/_*" = ["F811", "F821", "F841", "E722", "E501", "B008", "B904"]  # up to fix
+
+[tool.ruff.format]
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+[tool.pytest.ini_options]
+# Directories that are not visited by pytest collector:
+norecursedirs = [
+  ".git",
+  ".github",
+  ".pytest_cache",
+  ".tox",
+  ".vscode",
+  ".venv",
+  "venv",
+  "__pycache__",
+  "hooks",
+  "*.egg",
+  ".eggs",
+  "dist",
+  "build",
+  "docs",
+]
+
+# Extra options:
+addopts = [
+  "--strict-markers",
+  "--tb=short",
+  "--doctest-modules",
+]
+
+python_files = "test*.py"
+
+filterwarnings = [
+  "error",
+]
+
+env = [
+  "DEBUG=False",
+  "TEST=True",
+]
+
+[tool.coverage.run]
+omit = [
+  "*/migrations/*",
+  "*/management/*",
+]

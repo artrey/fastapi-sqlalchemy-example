@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:8000/api/v1
+@token = {{$dotenv REST_API_USER_TOKEN}}
+
+###
+
+GET {{baseUrl}}/users/me
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/contacts
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/contacts/search?q=брат&limit=5
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseUrl}}/contacts
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "id": "18fe54ba-93c4-417e-81a7-a56734f0c366",
+  "name": "bro",
+  "email": "bro@broforce.com",
+  "phone": "+1777444333",
+  "source": "mobile"
+}
+
+###
+
+GET {{baseUrl}}/contacts/c6779b62-8467-4fdb-b3bb-3c2857af35ee
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+###
+
+PATCH {{baseUrl}}/contacts/18fe54ba-93c4-417e-81a7-a56734f0c366
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "phone": "+1 222 333 444"
+}
+
+###
+
+DELETE {{baseUrl}}/contacts/18fe54ba-93c4-417e-81a7-a56734f0c366
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseUrl}}/webhook
+Content-Type: application/json
+X-Goog-Channel-Id: 1749739020502068-1752699847969
+X-Goog-Resource-Id: g0JbIGco4HkN8Ya3SflISLINAms
+X-Goog-Resource-State: exists
